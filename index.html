@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="教师身体磨损年检，18道题生成教师身体磨损等级与保养说明书。"
+    />
+    <title>教师身体磨损年检</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="chalkboard" aria-live="polite">
+        <div class="board-noise"></div>
+        <div class="red-pin pin-a"></div>
+        <div class="red-pin pin-b"></div>
+
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">共18关 · 预计3分钟 · 生成专属磨损地图</p>
+            <h1>教师身体磨损年检</h1>
+          </div>
+          <button class="icon-button" id="exitBtn" type="button" title="退出检测" hidden>
+            ×
+          </button>
+        </header>
+
+        <section class="hero view active" id="introView">
+          <div class="hero-copy">
+            <p class="stamp">老师，你的身体还剩几成电？</p>
+            <h2>测测你的身体，还能再撑几个学期</h2>
+            <p class="lead">
+              你以为只是嗓子哑、脖子酸、腰有点疼。其实身体早就给你交了一份
+              “隐形作业”。
+            </p>
+            <div class="hero-stats" aria-label="测试亮点">
+              <span>18道题</span>
+              <span>4个模块</span>
+              <span>6种等级</span>
+            </div>
+            <button class="primary-button" id="startBtn" type="button">
+              开始身体年检（18关）
+            </button>
+            <p class="microcopy">检测完成后可生成身体磨损地图和教师保养说明书。</p>
+          </div>
+
+          <div class="body-map-card" aria-hidden="true">
+            <div class="body-map">
+              <span class="risk-dot throat"></span>
+              <span class="risk-dot neck"></span>
+              <span class="risk-dot waist"></span>
+              <span class="risk-dot knees"></span>
+              <div class="body-head"></div>
+              <div class="body-neck"></div>
+              <div class="body-torso"></div>
+              <div class="body-arm left"></div>
+              <div class="body-arm right"></div>
+              <div class="body-leg left"></div>
+              <div class="body-leg right"></div>
+            </div>
+            <p>磨损地图待生成</p>
+          </div>
+        </section>
+
+        <section class="quiz view" id="quizView">
+          <div class="progress-panel">
+            <div class="progress-meta">
+              <span id="stepLabel">第1/18题</span>
+              <span id="percentLabel">已完成0%</span>
+              <span id="timeLabel">预计剩余3分钟</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+          </div>
+
+          <div class="question-card">
+            <div class="module-pill" id="modulePill">显性磨损区</div>
+            <p class="question-index" id="questionIndex">第1关</p>
+            <h2 id="questionTitle">嗓子还属于你吗？</h2>
+            <p class="question-text" id="questionText"></p>
+            <div class="options" id="options"></div>
+          </div>
+
+          <div class="quiz-actions">
+            <button class="secondary-button" id="prevBtn" type="button">上一题</button>
+            <button class="ghost-button" id="statusBtn" type="button">身体磨损地图生成中</button>
+          </div>
+
+          <div class="barrage" id="barrage" role="status"></div>
+        </section>
+
+        <section class="result view" id="resultView">
+          <div class="result-header">
+            <p class="stamp">你的教师身体磨损等级已生成</p>
+            <h2 id="resultName">战损讲台型</h2>
+            <p id="resultSubtitle"></p>
+          </div>
+
+          <div class="score-grid">
+            <div class="score-ring">
+              <span id="scoreValue">0</span>
+              <small>/54</small>
+            </div>
+            <div class="result-copy">
+              <p id="resultText"></p>
+              <div class="risk-list" id="riskList"></div>
+            </div>
+          </div>
+
+          <div class="free-advice">
+            <span>免费基础建议</span>
+            <p id="freeAdvice"></p>
+          </div>
+
+          <div class="unlock-card">
+            <div>
+              <p class="unlock-kicker">完整报告已生成</p>
+              <h3>《教师身体保养说明书》</h3>
+              <p>
+                免费报告告诉你哪里在报警，完整说明书告诉你接下来怎么养回来。
+              </p>
+            </div>
+            <ul>
+              <li>18题逐项解析与高风险排序</li>
+              <li>14天身体回血计划表</li>
+              <li>8个办公室微运动视频脚本</li>
+              <li>润喉茶饮、抗炎食谱、助眠汤清单</li>
+              <li>穴位按摩卡片与10分钟放松音频</li>
+              <li>教师调休/请假沟通模板</li>
+            </ul>
+            <div class="unlock-actions">
+              <button class="primary-button" id="payBtn" type="button">9.9元解锁完整说明书</button>
+              <button class="secondary-button" id="shareBtn" type="button">分享给3位教师免费领取</button>
+            </div>
+            <p class="microcopy" id="shareStatus">也可以复制分享文案，邀请同事一起测。</p>
+          </div>
+
+          <div class="vip-panel" id="vipPanel" hidden>
+            <h3>VIP内容已解锁</h3>
+            <div class="vip-grid">
+              <article>
+                <span>01</span>
+                <h4>你的身体磨损地图</h4>
+                <p>按得分列出嗓子、颈椎、腰背、睡眠、情绪等风险排序。</p>
+              </article>
+              <article>
+                <span>02</span>
+                <h4>14天身体回血计划</h4>
+                <p>每天5到12分钟，课间、午休、睡前都能做。</p>
+              </article>
+              <article>
+                <span>03</span>
+                <h4>办公室微运动包</h4>
+                <p>护嗓、护颈、护腰、护腿、护眼、护腕、护膝、呼吸。</p>
+              </article>
+              <article>
+                <span>04</span>
+                <h4>教师自救素材包</h4>
+                <p>食谱、穴位卡、正念音频、调休沟通模板一次整理好。</p>
+              </article>
+            </div>
+          </div>
+
+          <div class="bottom-actions">
+            <button class="ghost-button" id="restartBtn" type="button">重新检测</button>
+            <p>本测试用于健康意识提醒，不能替代医学诊断。</p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <div class="modal-backdrop" id="modalBackdrop" hidden>
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <h2 id="modalTitle">确认开始检测？</h2>
+        <p id="modalText">
+          检测开始后，中途退出不会保存进度。建议一次完成，才能生成完整的身体磨损地图。
+        </p>
+        <div class="modal-actions" id="modalActions"></div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
